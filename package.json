@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx --watch server.ts",
-    "build": "tsc && vite build",
-    "start": "node dist/server.js",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs",
+    "start": "node dist/server.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,6 +25,7 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/ws": "^8.5.10",
     "@types/node": "^20.14.0",
+    "esbuild": "^0.25.0",
     "typescript": "^5.4.5",
     "tsx": "^4.15.6",
     "vite": "^5.3.1"
