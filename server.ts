@@ -17,7 +17,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const MAIN_SITE = resolve(__dirname, process.env.SITE_PATH ?? "../techvibe-hardened");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
-const PORT        = parseInt(process.env.ADMIN_PORT ?? "4000", 10);
+const PORT = parseInt(process.env.PORT ?? process.env.ADMIN_PORT ?? "4000", 10);
+const HOST = "0.0.0.0";
 const JWT_SECRET  = process.env.ADMIN_JWT_SECRET ?? crypto.randomBytes(32).toString("hex");
 const ADMIN_USER  = process.env.ADMIN_USERNAME ?? "admin";
 const ADMIN_HASH  = process.env.ADMIN_PASSWORD_HASH ?? bcrypt.hashSync("changeme123", 10);
@@ -370,7 +371,7 @@ app.get("*", (_req, res) => {
   `);
 });
 
-httpServer.listen(PORT, "127.0.0.1", () => {
+httpServer.listen(PORT, HOST, () => {
   log(`TechVibe Admin running → http://127.0.0.1:${PORT}`);
   log(`INTERNAL_API_KEY=${internalKey}`);
   console.log(`\n[TechVibe Admin] 🔒 http://127.0.0.1:${PORT}`);
